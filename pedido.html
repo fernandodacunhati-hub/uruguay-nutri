@@ -26,11 +26,13 @@ awaiting_payment:"El pago todavía está pendiente de confirmación.",
 pending_payment:"Estamos preparando tu pago.",
 action_required:"Mercado Pago necesita una acción adicional para completar el pago.",
 cancelled:"El pago fue cancelado.",
+payment_failed:"El pago no fue aprobado. Podés intentar nuevamente o contactarnos.",
+refunded:"Este pedido fue reembolsado.",
 expired:"El enlace de pago venció.",
 payment_review:"Estamos verificando el pago.",
 payment_setup_error:"No pudimos iniciar el pago. Contactanos por WhatsApp."
 };
-const terminal=new Set(["paid","cancelled","expired","payment_setup_error"]);
+const terminal=new Set(["paid","cancelled","payment_failed","refunded","expired","payment_setup_error"]);
 let attempts=0;
 async function check(){
  const status=document.getElementById("status"),detail=document.getElementById("detail");
