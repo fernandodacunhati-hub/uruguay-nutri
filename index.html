@@ -135,7 +135,7 @@ const STORE_PRODUCTS={
   magnesio:{name:"Tri Magnesio · 120 cápsulas",retail:463,wholesale:420,promo:null,promoStart:null,promoEnd:null},
   omega:{name:"Omega 3 · 60 cápsulas",retail:279,wholesale:220,promo:null,promoStart:null,promoEnd:null},\n  cogumelo:{name:"Cogumelo do Sol + Geleia Real",retail:790,wholesale:550,promo:null,promoStart:null,promoEnd:null}
 };
-const cart={};
+const CART_KEY="uruguayNutriCart";\nconst cart={};\ntry{Object.assign(cart,JSON.parse(localStorage.getItem(CART_KEY)||"{}"))}catch{}\nconst saveCart=()=>localStorage.setItem(CART_KEY,JSON.stringify(cart));
 const money=value=>"$ "+Math.round(value).toLocaleString("es-UY")+" UYU";
 const activePromo=(product)=>{
   if(!product.promo || product.promo<=0)return null;
@@ -150,7 +150,7 @@ document.getElementById("openCart").addEventListener("click",openCart);
 document.getElementById("closeCart").addEventListener("click",()=>{cartSection.classList.remove("visible");document.getElementById("productos").scrollIntoView({behavior:"smooth"})});
 document.querySelectorAll("[data-product-id]").forEach(card=>{const id=card.dataset.productId;const link=document.createElement("a");link.className="product-details-link";link.href="producto.html?p="+encodeURIComponent(id);link.textContent="Ver detalles del producto";card.insertBefore(link,card.querySelector(".add-to-cart"));});
 document.querySelectorAll("[data-add]").forEach(button=>button.addEventListener("click",()=>{
-  const id=button.dataset.add;cart[id]=(cart[id]||0)+1;renderCart();openCart();
+  const id=button.dataset.add;cart[id]=(cart[id]||0)+1;saveCart();renderCart();openCart();
 }));
 function renderCart(){
   const ids=Object.keys(cart).filter(id=>cart[id]>0);
@@ -168,9 +168,9 @@ function renderCart(){
       const applied=unit<p.retail;
       return '<div class="cart-row"><div><h3>'+p.name+'</h3><small>'+money(unit)+' por unidad'+(applied?' · precio especial aplicado':'')+'</small></div><div class="qty-controls"><button type="button" data-minus="'+id+'" aria-label="Quitar una unidad">−</button><span>'+qty+'</span><button type="button" data-plus="'+id+'" aria-label="Agregar una unidad">+</button></div><button class="remove-item" type="button" data-remove="'+id+'">Eliminar</button></div>';
     }).join("");
-    items.querySelectorAll("[data-minus]").forEach(b=>b.addEventListener("click",()=>{const id=b.dataset.minus;cart[id]--;if(cart[id]<=0)delete cart[id];renderCart()}));
-    items.querySelectorAll("[data-plus]").forEach(b=>b.addEventListener("click",()=>{cart[b.dataset.plus]++;renderCart()}));
-    items.querySelectorAll("[data-remove]").forEach(b=>b.addEventListener("click",()=>{delete cart[b.dataset.remove];renderCart()}));
+    items.querySelectorAll("[data-minus]").forEach(b=>b.addEventListener("click",()=>{const id=b.dataset.minus;cart[id]--;if(cart[id]<=0)delete cart[id];saveCart();renderCart()}));
+    items.querySelectorAll("[data-plus]").forEach(b=>b.addEventListener("click",()=>{cart[b.dataset.plus]++;saveCart();renderCart()}));
+    items.querySelectorAll("[data-remove]").forEach(b=>b.addEventListener("click",()=>{delete cart[b.dataset.remove];saveCart();renderCart()}));
   }
   const savings=retailSubtotal-finalTotal;
   document.getElementById("cartBadge").textContent=totalUnits;
