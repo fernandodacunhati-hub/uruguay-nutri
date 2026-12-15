@@ -73,6 +73,15 @@ a,button{touch-action:manipulation}
 @media(max-width:700px){.catalog-tools{align-items:stretch;flex-direction:column;gap:9px}.search-box{max-width:none}.catalog-count{padding-left:3px}.hero-copy{font-size:1rem}.btn{min-height:46px}.whatsapp-float{width:56px;height:56px}}
 
 [hidden]{display:none!important}
+
+.nav-actions{display:flex;align-items:center;gap:10px}.nav-cart{padding:11px 16px;white-space:nowrap}
+.product-price{display:flex;flex-direction:column;gap:2px}.product-price strong{font-size:1.05rem;color:#fff}.product-price small{font-size:.72rem;color:#8fe7ff}
+.cart-section{display:none;padding:35px 0 75px;background:#050913}.cart-section.visible{display:block}.cart-panel{padding:26px;border:1px solid rgba(8,185,255,.28);border-radius:24px;background:linear-gradient(150deg,#13243c,#0b1423)}
+.cart-head{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:20px}.cart-head h2{font:800 clamp(1.6rem,3vw,2.3rem) Manrope,sans-serif;margin:7px 0 0;letter-spacing:-.04em}
+.cart-items{display:grid;gap:10px}.cart-empty{color:var(--muted);padding:12px 0}.cart-row{display:grid;grid-template-columns:1fr auto auto;gap:15px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line)}.cart-row h3{font-size:.95rem;margin:0 0 3px}.cart-row small{color:var(--muted)}.qty-controls{display:flex;align-items:center;gap:8px}.qty-controls button{width:30px;height:30px;border:1px solid var(--line);border-radius:9px;background:#0b1728;color:#fff;cursor:pointer}.qty-controls span{min-width:18px;text-align:center;font-weight:800}.remove-item{border:0;background:transparent;color:#ff9d9d;cursor:pointer;font-size:.8rem}
+.cart-summary{max-width:480px;margin:22px 0 0 auto;padding-top:16px;border-top:1px solid var(--line)}.cart-rule{padding:11px 13px;margin-bottom:15px;border-radius:12px;background:rgba(8,185,255,.1);color:#a9eaff;font-size:.84rem}.summary-line,.summary-total{display:flex;justify-content:space-between;gap:15px;padding:7px 0;color:#c4d0e1}.discount-line strong{color:#6ee7a2}.summary-total{margin-top:8px;padding-top:14px;border-top:1px solid var(--line);font-size:1.08rem;color:#fff}.summary-total strong{font-size:1.35rem}.checkout-btn{width:100%;margin-top:14px}.checkout-btn:disabled{opacity:.45;cursor:not-allowed;transform:none}.checkout-note{display:block;color:#9eacc2;font-size:.73rem;margin-top:10px;line-height:1.5}
+@media(max-width:700px){.nav-actions{margin-left:auto}.nav-cart{font-size:.75rem;padding:9px 11px}.nav-cta{display:none!important}.cart-panel{padding:18px}.cart-head{align-items:flex-start;flex-direction:column}.cart-row{grid-template-columns:1fr auto;gap:8px}.cart-row .remove-item{grid-column:1/-1;text-align:left}.cart-summary{max-width:none}.product-price small{font-size:.67rem}}
+
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Store","name":"Uruguay Nutri","description":"Suplementos y bienestar. Entregas en Rocha y Chuy, envíos a todo Uruguay.","telephone":"+59896511612","address":{"@type":"PostalAddress","addressLocality":"Rocha","addressCountry":"UY"},"areaServed":{"@type":"Country","name":"Uruguay"}}
@@ -85,7 +94,7 @@ a,button{touch-action:manipulation}
 <a class="brand" href="#inicio" aria-label="Uruguay Nutri, inicio"><img src="logo.png" alt=""><span class="brand-name">URUGUAY NUTRI<small>SUPLEMENTOS & BIENESTAR</small></span></a>
 <button class="menu-btn" id="menuBtn" aria-label="Abrir menú" aria-expanded="false" aria-controls="navLinks">☰</button>
 <nav class="nav-links" id="navLinks" aria-label="Navegación principal"><a href="#productos">Productos</a><a href="#mayorista">Por mayor</a><a href="#nosotros">La marca</a><a href="#contacto">Contacto</a></nav>
-<a class="btn nav-cta" href="https://wa.me/59896511612?text=Hola%20Uruguay%20Nutri%2C%20quiero%20hacer%20una%20consulta">Hablá con nosotros ↗</a>
+<div class="nav-actions"><button class="btn nav-cart" id="openCart" type="button">Carrito (<span id="cartBadge">0</span>)</button><a class="btn nav-cta" href="https://wa.me/59896511612?text=Hola%20Uruguay%20Nutri%2C%20quiero%20hacer%20una%20consulta">Hablá con nosotros ↗</a></div>
 </div></header>
 <main id="contenido"><div id="inicio">
 <section class="hero"><div class="wrap hero-grid">
@@ -96,12 +105,13 @@ a,button{touch-action:manipulation}
 <section class="catalog" id="productos"><div class="wrap"><div class="section-heading"><div><span class="kicker">Selección Uruguay Nutri</span><h2>Conocé nuestros productos.</h2></div><p>Consultá disponibilidad y precios actualizados. Te orientamos para que encuentres la opción que estás buscando.</p></div>
 <div class="catalog-tools"><label class="search-box"><span aria-hidden="true">⌕</span><input id="productSearch" type="search" placeholder="Buscar un producto..." aria-label="Buscar productos"></label><span class="catalog-count" id="catalogCount" aria-live="polite">4 productos</span></div>
 <div class="product-grid" id="productGrid">
-<article class="product-card"><div class="product-image"><img src="creatina.png" alt="Creatina monohidratada, presentación 300 g" loading="lazy"></div><div class="product-type">Entrenamiento</div><h3>Creatina Monohidratada</h3><p class="product-desc">Presentación de 300 g. Consultá stock y opciones de compra.</p><div class="product-price">Precio minorista y mayorista</div><a class="btn" data-product="Creatina Monohidratada 300 g" href="#">Consultar producto ↗</a></article>
-<article class="product-card"><div class="product-image"><img src="comdor.webp" alt="Comdor Nattubras" loading="lazy"></div><div class="product-type">Bienestar</div><h3>Comdor</h3><p class="product-desc">Cúrcuma + colágeno tipo II · 60 cápsulas.</p><div class="product-price">Consultá el precio</div><a class="btn" data-product="Comdor" href="#">Consultar producto ↗</a></article>
-<article class="product-card"><div class="product-image"><img src="magnesio.jpg" alt="Tri Magnesio" loading="lazy"></div><div class="product-type">Bienestar</div><h3>Tri Magnesio</h3><p class="product-desc">Dimalato, quelato y citrato · 120 cápsulas.</p><div class="product-price">Consultá el precio</div><a class="btn" data-product="Tri Magnesio" href="#">Consultar producto ↗</a></article>
-<article class="product-card"><div class="product-image"><img src="omega.webp" alt="Omega 3" loading="lazy"></div><div class="product-type">Bienestar</div><h3>Omega 3</h3><p class="product-desc">Aceite de pescado · 60 cápsulas.</p><div class="product-price">Consultá el precio</div><a class="btn" data-product="Omega 3" href="#">Consultar producto ↗</a></article>
+<article class="product-card" data-product-id="creatina"><div class="product-image"><img src="creatina.png" alt="Creatina monohidratada, presentación 300 g" loading="lazy"></div><div class="product-type">Entrenamiento</div><h3>Creatina Monohidratada</h3><p class="product-desc">Presentación de 300 g.</p><div class="product-price"><strong>$ 370</strong> UYU <small>· Por mayor: $ 340</small></div><button class="btn add-to-cart" data-add="creatina" type="button">Agregar al carrito +</button></article>
+<article class="product-card" data-product-id="comdor"><div class="product-image"><img src="comdor.webp" alt="Comdor Nattubras" loading="lazy"></div><div class="product-type">Bienestar</div><h3>Comdor</h3><p class="product-desc">Cúrcuma + colágeno tipo II · 60 cápsulas.</p><div class="product-price"><strong>$ 559</strong> UYU <small>· Por mayor: $ 490</small></div><button class="btn add-to-cart" data-add="comdor" type="button">Agregar al carrito +</button></article>
+<article class="product-card" data-product-id="magnesio"><div class="product-image"><img src="magnesio.jpg" alt="Tri Magnesio" loading="lazy"></div><div class="product-type">Bienestar</div><h3>Tri Magnesio</h3><p class="product-desc">Dimalato, quelato y citrato · 120 cápsulas.</p><div class="product-price"><strong>$ 463</strong> UYU <small>· Por mayor: $ 420</small></div><button class="btn add-to-cart" data-add="magnesio" type="button">Agregar al carrito +</button></article>
+<article class="product-card" data-product-id="omega"><div class="product-image"><img src="omega.webp" alt="Omega 3" loading="lazy"></div><div class="product-type">Bienestar</div><h3>Omega 3</h3><p class="product-desc">Aceite de pescado · 60 cápsulas.</p><div class="product-price"><strong>$ 279</strong> UYU <small>· Por mayor: $ 220</small></div><button class="btn add-to-cart" data-add="omega" type="button">Agregar al carrito +</button></article>
 <p class="empty-state" id="emptyState" hidden>No encontramos productos con esa búsqueda. Probá con otro término.</p>
 </div></section>
+<section class="cart-section" id="carrito" aria-labelledby="cartTitle"><div class="wrap cart-panel"><div class="cart-head"><div><span class="kicker">Tu compra</span><h2 id="cartTitle">Carrito de compras</h2></div><button class="btn btn-outline" id="closeCart" type="button">Seguir comprando</button></div><div id="cartItems" class="cart-items"><p class="cart-empty">Tu carrito está vacío. Agregá productos para comenzar.</p></div><div class="cart-summary"><div class="cart-rule" id="wholesaleNotice">El precio mayorista se activa al agregar 5 unidades o más.</div><div class="summary-line"><span>Subtotal</span><strong id="cartSubtotal">$ 0 UYU</strong></div><div class="summary-line discount-line"><span>Descuento mayorista / promociones</span><strong id="cartDiscount">$ 0 UYU</strong></div><div class="summary-total"><span>Total estimado</span><strong id="cartTotal">$ 0 UYU</strong></div><button class="btn checkout-btn" id="checkoutWhatsApp" type="button" disabled>Continuar pedido por WhatsApp ↗</button><small class="checkout-note">El pedido se coordina por WhatsApp en esta etapa. El pago online con Mercado Pago se integrará en el siguiente paso.</small></div></div></section>
 <section class="wholesale" id="mayorista"><div class="wrap"><div class="wholesale-panel"><div><span class="kicker">Oportunidad para revendedores</span><h2>¿Buscás precio por mayor?</h2><p>Tenemos condiciones especiales para compras de <strong>5 unidades o más</strong>. Escribinos, contanos qué productos te interesan y te pasamos la propuesta.</p></div><a class="btn" id="wholesaleLink" href="https://wa.me/59896511612?text=Hola%20Uruguay%20Nutri%2C%20quiero%20consultar%20precios%20por%20mayor%20para%205%20unidades%20o%20m%C3%A1s">Consultar por mayor ↗</a></div></div></section>
 <section class="about" id="nosotros"><div class="wrap about-grid"><div class="brand-stage"><img src="logo.png" alt="Logo Uruguay Nutri"></div><div class="about-copy"><span class="kicker">Somos Uruguay Nutri</span><h2>Una marca cercana, estés donde estés.</h2><p>Somos un emprendimiento uruguayo con base en Rocha. Queremos hacer más simple el acceso a suplementos, con información clara, atención directa y opciones de entrega para cada cliente.</p><div class="value-list"><span>Atención personalizada</span><span>Entregas en Rocha y Chuy</span><span>Envíos a todo el país</span><span>Opciones minoristas y mayoristas</span></div></div></div></section>
 <section id="contacto"><div class="wrap"><div class="section-heading"><div class="contact-heading"><span class="kicker">Estamos a las órdenes</span><h2>¿Tenés alguna consulta?</h2></div><p>Escribinos para consultar por productos, precios, disponibilidad, entregas o compras por mayor.</p></div><div class="contact-grid"><div class="contact-card"><h3>💬 Atención por WhatsApp</h3><p>Hablá directamente con nosotros y recibí respuesta sobre lo que necesitás.</p><a class="btn" href="https://wa.me/59896511612?text=Hola%20Uruguay%20Nutri%2C%20tengo%20una%20consulta">Enviar mensaje ↗</a></div><div class="contact-card"><h3>🚚 ¿Cómo recibís tu pedido?</h3><p>Coordinamos entregas en mano en Rocha y Chuy, y realizamos envíos a todo Uruguay.</p><a class="btn btn-outline" href="https://wa.me/59896511612?text=Hola%2C%20quiero%20consultar%20por%20entregas%20y%20env%C3%ADos">Consultar envíos ↗</a></div></div></div></section>
@@ -114,9 +124,71 @@ const menuBtn=document.getElementById("menuBtn");
 const navLinks=document.getElementById("navLinks");
 menuBtn.addEventListener("click",()=>{const isOpen=navLinks.classList.toggle("open");menuBtn.setAttribute("aria-expanded",String(isOpen));menuBtn.textContent=isOpen?"×":"☰";menuBtn.setAttribute("aria-label",isOpen?"Cerrar menú":"Abrir menú")});
 navLinks.querySelectorAll("a").forEach(link=>link.addEventListener("click",()=>{navLinks.classList.remove("open");menuBtn.setAttribute("aria-expanded","false");menuBtn.textContent="☰"}));
-document.querySelectorAll("[data-product]").forEach(link=>{const product=link.dataset.product;link.href="https://wa.me/"+phone+"?text="+encodeURIComponent("Hola Uruguay Nutri, quiero consultar por "+product+". ¿Me pasan precio y disponibilidad?")});
 document.getElementById("year").textContent=new Date().getFullYear();
 
+// Precios base del catálogo. Las promociones manuales se cargan aquí con precio y vigencia.
+const STORE_PRODUCTS={
+  creatina:{name:"Creatina Monohidratada 300 g",retail:370,wholesale:340,promo:null,promoStart:null,promoEnd:null},
+  comdor:{name:"Comdor · 60 cápsulas",retail:559,wholesale:490,promo:null,promoStart:null,promoEnd:null},
+  magnesio:{name:"Tri Magnesio · 120 cápsulas",retail:463,wholesale:420,promo:null,promoStart:null,promoEnd:null},
+  omega:{name:"Omega 3 · 60 cápsulas",retail:279,wholesale:220,promo:null,promoStart:null,promoEnd:null}
+};
+const cart={};
+const money=value=>"$ "+Math.round(value).toLocaleString("es-UY")+" UYU";
+const activePromo=(product)=>{
+  if(!product.promo || product.promo<=0)return null;
+  const now=new Date();
+  if(product.promoStart && now<new Date(product.promoStart+"T00:00:00"))return null;
+  if(product.promoEnd && now>new Date(product.promoEnd+"T23:59:59"))return null;
+  return product.promo;
+};
+const cartSection=document.getElementById("carrito");
+const openCart=()=>{cartSection.classList.add("visible");cartSection.scrollIntoView({behavior:"smooth",block:"start"})};
+document.getElementById("openCart").addEventListener("click",openCart);
+document.getElementById("closeCart").addEventListener("click",()=>{cartSection.classList.remove("visible");document.getElementById("productos").scrollIntoView({behavior:"smooth"})});
+document.querySelectorAll("[data-add]").forEach(button=>button.addEventListener("click",()=>{
+  const id=button.dataset.add;cart[id]=(cart[id]||0)+1;renderCart();openCart();
+}));
+function renderCart(){
+  const ids=Object.keys(cart).filter(id=>cart[id]>0);
+  const totalUnits=ids.reduce((sum,id)=>sum+cart[id],0);
+  const wholesaleActive=totalUnits>=5;
+  let retailSubtotal=0,finalTotal=0;
+  const items=document.getElementById("cartItems");
+  if(!ids.length){items.innerHTML='<p class="cart-empty">Tu carrito está vacío. Agregá productos para comenzar.</p>'}
+  else{
+    items.innerHTML=ids.map(id=>{
+      const p=STORE_PRODUCTS[id],qty=cart[id],promo=activePromo(p);
+      const standard=wholesaleActive?p.wholesale:p.retail;
+      const unit=promo!==null?Math.min(standard,promo):standard;
+      retailSubtotal+=p.retail*qty;finalTotal+=unit*qty;
+      const applied=unit<p.retail;
+      return '<div class="cart-row"><div><h3>'+p.name+'</h3><small>'+money(unit)+' por unidad'+(applied?' · precio especial aplicado':'')+'</small></div><div class="qty-controls"><button type="button" data-minus="'+id+'" aria-label="Quitar una unidad">−</button><span>'+qty+'</span><button type="button" data-plus="'+id+'" aria-label="Agregar una unidad">+</button></div><button class="remove-item" type="button" data-remove="'+id+'">Eliminar</button></div>';
+    }).join("");
+    items.querySelectorAll("[data-minus]").forEach(b=>b.addEventListener("click",()=>{const id=b.dataset.minus;cart[id]--;if(cart[id]<=0)delete cart[id];renderCart()}));
+    items.querySelectorAll("[data-plus]").forEach(b=>b.addEventListener("click",()=>{cart[b.dataset.plus]++;renderCart()}));
+    items.querySelectorAll("[data-remove]").forEach(b=>b.addEventListener("click",()=>{delete cart[b.dataset.remove];renderCart()}));
+  }
+  const savings=retailSubtotal-finalTotal;
+  document.getElementById("cartBadge").textContent=totalUnits;
+  document.getElementById("cartSubtotal").textContent=money(retailSubtotal);
+  document.getElementById("cartDiscount").textContent=money(savings);
+  document.getElementById("cartTotal").textContent=money(finalTotal);
+  document.getElementById("wholesaleNotice").textContent=wholesaleActive?"¡Precio mayorista activado! Se aplicó automáticamente a todas las unidades del carrito.":"Agregá "+(5-totalUnits)+" unidad(es) más para activar el precio mayorista desde 5 unidades.";
+  document.getElementById("checkoutWhatsApp").disabled=!ids.length;
+}
+document.getElementById("checkoutWhatsApp").addEventListener("click",()=>{
+  const ids=Object.keys(cart).filter(id=>cart[id]>0);
+  if(!ids.length)return;
+  const totalUnits=ids.reduce((sum,id)=>sum+cart[id],0),wholesaleActive=totalUnits>=5;
+  let total=0;
+  const lines=ids.map(id=>{
+    const p=STORE_PRODUCTS[id],promo=activePromo(p),unit=promo!==null?Math.min(wholesaleActive?p.wholesale:p.retail,promo):(wholesaleActive?p.wholesale:p.retail);
+    total+=unit*cart[id];return cart[id]+" x "+p.name+" — "+money(unit)+" c/u";
+  });
+  const message="Hola Uruguay Nutri, quiero realizar este pedido:\n"+lines.join("\n")+"\nUnidades: "+totalUnits+"\nTotal estimado: "+money(total)+"\n¿Me confirman disponibilidad y opciones de entrega?";
+  window.open("https://wa.me/"+phone+"?text="+encodeURIComponent(message),"_blank","noopener");
+});
 const productSearch=document.getElementById("productSearch");
 const productCards=[...document.querySelectorAll(".product-card")];
 const catalogCount=document.getElementById("catalogCount");
@@ -124,14 +196,11 @@ const emptyState=document.getElementById("emptyState");
 productSearch.addEventListener("input",()=>{
   const term=productSearch.value.trim().toLocaleLowerCase("es-UY");
   let visible=0;
-  productCards.forEach(card=>{
-    const matches=card.textContent.toLocaleLowerCase("es-UY").includes(term);
-    card.hidden=!matches;
-    if(matches) visible++;
-  });
+  productCards.forEach(card=>{const matches=card.textContent.toLocaleLowerCase("es-UY").includes(term);card.hidden=!matches;if(matches)visible++});
   catalogCount.textContent=visible===1?"1 producto":visible+" productos";
   emptyState.hidden=visible!==0;
 });
+renderCart();
 
 </script>
 </body>
