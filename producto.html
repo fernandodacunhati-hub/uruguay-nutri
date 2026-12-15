@@ -30,6 +30,8 @@ header{background:rgba(255,255,255,.96);border-color:#dce5f0}
 .prices{background:#fff;border-color:#dce5f0;box-shadow:0 10px 30px rgba(18,42,75,.05)}
 .prices small{color:#145ee8}.notice{color:#66758b}
 
+
+.product-intro{font-size:1.04rem;line-height:1.8;color:#40536c!important;margin:16px 0 22px}.product-information{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:10px 0 26px}.info-panel{background:#fff;border:1px solid #dce6f2;border-radius:20px;padding:24px;box-shadow:0 10px 28px rgba(13,39,72,.045)}.info-panel h2{font:800 1.25rem/1.25 Manrope,Arial,sans-serif;color:#10243f;margin:6px 0 12px}.info-panel p,.info-panel li{color:#52647b;line-height:1.75}.info-panel ul{padding-left:20px;margin:0}.info-panel li+li{margin-top:8px}.info-panel.warning{background:#fffaf0;border-color:#f1dfb8}.info-panel.warning h2{color:#80520a}.disclaimer{font-size:.85rem;color:#718096;line-height:1.7;padding:0 2px 38px}@media(max-width:700px){.product-information{grid-template-columns:1fr}.info-panel{padding:20px}}
 </style>
 <link rel="stylesheet" href="assets/premium.css">
 </head><body>
@@ -37,17 +39,57 @@ header{background:rgba(255,255,255,.96);border-color:#dce5f0}
 <main class="wrap"><div class="offer">🔥 ¡Ofertas especiales a partir de 5 productos! Podés combinar diferentes productos en un mismo pedido.</div><div id="content"></div></main>
 <script>
 const products={
-creatina:{name:"Creatina Monohidratada",desc:"Presentación de 300 g. Consultá disponibilidad y detalles del producto.",image:"creatina.png",retail:370,wholesale:340},
-comdor:{name:"Comdor",desc:"Cúrcuma + colágeno tipo II · 60 cápsulas.",image:"comdor.webp",retail:559,wholesale:490},
-magnesio:{name:"Tri Magnesio",desc:"Dimalato, quelato y citrato · 120 cápsulas.",image:"magnesio.jpg",retail:463,wholesale:420},
-omega:{name:"Omega 3",desc:"Aceite de pescado · 60 cápsulas.",image:"omega.webp",retail:279,wholesale:220},
-cogumelo:{name:"Cogumelo do Sol + Geleia Real",desc:"Combinación de Cogumelo do Sol y Geleia Real. Consultá disponibilidad y presentación.",image:"cogumelodosol.webp",retail:790,wholesale:550}
+creatina:{
+name:"Creatina Monohidratada",desc:"Creatina monohidratada en polvo · 300 g.",
+image:"creatina.png",retail:370,wholesale:340,category:"Rendimiento deportivo",
+intro:"Un suplemento muy utilizado en rutinas de fuerza y entrenamiento de alta intensidad. La creatina participa en la disponibilidad rápida de energía para los músculos.",
+purpose:"Se utiliza como complemento de entrenamientos que incluyen esfuerzos cortos e intensos, como musculación, levantamiento de pesas y ejercicios explosivos.",
+highlights:["Puede ayudar a mejorar la fuerza y la potencia en esfuerzos intensos y repetidos.","Acompaña la adaptación al entrenamiento cuando se combina con una rutina adecuada.","La creatina monohidratada es una de las formas más estudiadas."],
+usage:"Seguí las indicaciones del envase y la orientación de un profesional. No es necesario inventar una dosis: la cantidad adecuada depende del producto y de cada persona.",
+care:"Si tenés enfermedad renal, estás embarazada o en período de lactancia, sos menor de edad o tomás medicación, consultá con un profesional antes de consumirla."
+},
+comdor:{
+name:"Comdor",desc:"Cúrcuma + colágeno tipo II · 60 cápsulas.",
+image:"comdor.webp",retail:559,wholesale:490,category:"Bienestar y cuidado articular",
+intro:"Una fórmula que combina cúrcuma y colágeno tipo II. Son ingredientes presentes en suplementos orientados al cuidado general de las articulaciones y el bienestar.",
+purpose:"Puede interesar a personas que buscan complementar su alimentación con ingredientes asociados al cuidado articular. La respuesta puede variar y no sustituye tratamientos ni evaluación médica.",
+highlights:["Combina cúrcuma con colágeno tipo II en una misma presentación.","La cúrcuma contiene curcuminoides, compuestos naturales de esta raíz.","El colágeno tipo II es un componente estructural del cartílago."],
+usage:"Consumí únicamente según las indicaciones del envase. No superar la porción diaria indicada.",
+care:"La cúrcuma puede interactuar con medicamentos y no es adecuada para todas las personas. Si tomás medicación, tenés problemas hepáticos, estás embarazada o amamantando, consultá antes con un profesional."
+},
+magnesio:{
+name:"Tri Magnesio",desc:"Dimalato, quelato y citrato de magnesio · 120 cápsulas.",
+image:"magnesio.jpg",retail:463,wholesale:420,category:"Minerales y bienestar",
+intro:"Una presentación que reúne tres formas de magnesio: dimalato, quelato y citrato. El magnesio es un mineral esencial que participa en numerosas funciones del organismo.",
+purpose:"El magnesio contribuye al funcionamiento normal de los músculos y del sistema nervioso, y participa en el metabolismo energético y el mantenimiento de los huesos.",
+highlights:["Aporta magnesio en tres formas: dimalato, quelato y citrato.","El magnesio participa en la función muscular y nerviosa.","Es un mineral involucrado en la producción de energía y la formación de huesos."],
+usage:"Seguí la porción diaria indicada en el envase. La cantidad de magnesio elemental puede variar según la fórmula.",
+care:"Un consumo elevado de magnesio procedente de suplementos puede causar diarrea, náuseas y molestias abdominales. Consultá si tenés enfermedad renal o tomás antibióticos, diuréticos u otra medicación."
+},
+omega:{
+name:"Omega 3",desc:"Aceite de pescado · 60 cápsulas.",
+image:"omega.webp",retail:279,wholesale:220,category:"Ácidos grasos esenciales",
+intro:"Suplemento a base de aceite de pescado, fuente habitual de ácidos grasos omega 3. Los principales omega 3 presentes en pescados son EPA y DHA.",
+purpose:"Los omega 3 forman parte de las membranas de las células y cumplen funciones en el sistema cardiovascular, los vasos sanguíneos, los pulmones y el sistema inmunitario.",
+highlights:["Aporta aceite de pescado en cápsulas.","Los omega 3 EPA y DHA son ácidos grasos presentes en pescados y productos marinos.","Puede complementar la alimentación cuando el consumo de pescado es bajo."],
+usage:"Revisá el rótulo para conocer la cantidad de aceite de pescado y de EPA/DHA por porción. Seguí la indicación del envase.",
+care:"Si tenés alergia al pescado o mariscos, tomás anticoagulantes, estás embarazada o tenés una condición médica, consultá con un profesional antes de consumirlo."
+},
+cogumelo:{
+name:"Cogumelo do Sol + Geleia Real",desc:"Combinación de Cogumelo do Sol y Geleia Real.",
+image:"cogumelodosol.webp",retail:790,wholesale:550,category:"Complemento alimentario",
+intro:"Una combinación de Cogumelo do Sol (Agaricus blazei) y jalea real. Son ingredientes de origen natural que se comercializan en suplementos alimentarios.",
+purpose:"Es una opción para quienes buscan incorporar estos ingredientes como complemento de su alimentación. No hay que interpretarlo como tratamiento ni como prevención de enfermedades.",
+highlights:["Combina Cogumelo do Sol y jalea real.","Presentación práctica para incorporar a una rutina de suplementación.","La composición y cantidad de cada ingrediente deben verificarse en el rótulo del producto."],
+usage:"Seguí exclusivamente la porción y las instrucciones indicadas en el envase.",
+care:"La jalea real puede provocar reacciones alérgicas, especialmente en personas sensibles a productos de las abejas. Consultá antes de usar si tenés asma, alergias, tomás medicación, estás embarazada o amamantando."
+}
 };
 const id=new URLSearchParams(location.search).get("p"),p=products[id],root=document.getElementById("content");
 if(!p){root.innerHTML='<div class="missing"><h1>Producto no encontrado</h1><a class="btn" href="index.html#productos">Ver catálogo</a></div>'}
 else{
 document.title=p.name+" | Uruguay Nutri";
-root.innerHTML='<section class="detail"><div class="photo"><img src="'+p.image+'" alt="'+p.name+'"></div><div class="copy"><span class="kicker">Uruguay Nutri · Suplementos</span><h1>'+p.name+'</h1><p class="desc">'+p.desc+'</p><div class="prices"><div>Precio minorista: <strong>$ '+p.retail+' UYU</strong></div><div>Precio por mayor: <strong>$ '+p.wholesale+' UYU</strong></div><small>El precio por mayor se activa automáticamente al alcanzar 5 productos en total, combinables.</small></div><div class="actions"><button class="btn" id="addProduct" type="button">Agregar al carrito +</button><a class="btn secondary" href="carrito.html">Ver carrito / finalizar</a><a class="btn secondary" href="https://wa.me/59896511612?text='+encodeURIComponent("Hola Uruguay Nutri, quiero consultar por "+p.name+".")+'">Consultar por WhatsApp</a></div><p class="notice">Entregas coordinadas en Rocha y Chuy. Envíos a todo Uruguay. Los precios y la disponibilidad se confirman al realizar el pedido.</p></div></section>';
+root.innerHTML='<section class="detail"><div class="photo"><img src="'+p.image+'" alt="'+p.name+'"></div><div class="copy"><span class="kicker">'+p.category+' · Uruguay Nutri</span><h1>'+p.name+'</h1><p class="desc">'+p.desc+'</p><p class="product-intro">'+p.intro+'</p><div class="prices"><div>Precio minorista: <strong>$ '+p.retail+' UYU</strong></div><div>Precio por mayor: <strong>$ '+p.wholesale+' UYU</strong></div><small>El precio por mayor se activa automáticamente al alcanzar 5 productos en total, combinables.</small></div><div class="actions"><button class="btn" id="addProduct" type="button">Agregar al carrito +</button><a class="btn secondary" href="carrito.html">Ver carrito / finalizar</a><a class="btn secondary" href="https://wa.me/59896511612?text='+encodeURIComponent("Hola Uruguay Nutri, quiero consultar por "+p.name+".")+'">Consultar por WhatsApp</a></div><p class="notice">Entregas coordinadas en Rocha y Chuy. Envíos a todo Uruguay. El envío se coordina y se abona por separado.</p></div></section><section class="product-information"><article class="info-panel"><span class="kicker">Información del producto</span><h2>¿Para qué se utiliza?</h2><p>'+p.purpose+'</p></article><article class="info-panel"><h2>¿Qué aporta?</h2><ul>'+p.highlights.map(x=>"<li>"+x+"</li>").join("")+'</ul></article><article class="info-panel"><h2>Modo de uso</h2><p>'+p.usage+'</p></article><article class="info-panel warning"><h2>Información importante</h2><p>'+p.care+'</p></article></section><p class="disclaimer">Los suplementos alimentarios no sustituyen una alimentación variada ni un tratamiento médico. La información de esta página es orientativa y no constituye consejo médico. Verificá siempre los ingredientes, la porción y las advertencias del rótulo del producto.</p>';
 }
 const add=document.getElementById("addProduct");if(add&&p){add.addEventListener("click",()=>{let cart={};try{cart=JSON.parse(localStorage.getItem("uruguayNutriCart")||"{}")}catch{}cart[id]=(cart[id]||0)+1;localStorage.setItem("uruguayNutriCart",JSON.stringify(cart));add.textContent="¡Agregado al carrito!";});}
 </script>
