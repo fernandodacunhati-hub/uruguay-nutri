@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="es-UY">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#070b14">
+<title>Producto | Uruguay Nutri</title>
+<link rel="icon" href="logo.png">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#070b14;--panel:#12223a;--blue:#08b9ff;--muted:#aebbd0;--line:rgba(190,220,255,.16)}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#070b14,#0c1c34);color:#f7f9ff;font:16px/1.6 "DM Sans",sans-serif;min-height:100vh}.wrap{width:min(1050px,calc(100% - 36px));margin:auto}header{border-bottom:1px solid var(--line);background:#070b14;padding:15px 0}.nav{display:flex;align-items:center;justify-content:space-between;gap:15px}.brand{display:flex;align-items:center;gap:12px;color:white;text-decoration:none;font-weight:800;letter-spacing:.08em}.brand img{width:44px;height:44px;object-fit:contain;border-radius:12px}.btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 18px;border-radius:99px;background:linear-gradient(110deg,#087bff,#08b9ff);color:white;text-decoration:none;font-weight:800;border:0;cursor:pointer}.btn.secondary{background:transparent;border:1px solid #087bff}.offer{margin:24px 0 0;padding:14px 18px;border:1px solid rgba(8,185,255,.4);border-radius:14px;background:rgba(8,185,255,.1);color:#c5edff;font-weight:700}.detail{display:grid;grid-template-columns:1fr 1fr;gap:42px;align-items:center;padding:50px 0}.photo{min-height:360px;border:1px solid var(--line);border-radius:24px;background:radial-gradient(circle,rgba(8,185,255,.14),#0a1424 70%);display:grid;place-items:center;padding:25px}.photo img{max-height:340px;width:100%;object-fit:contain}.kicker{color:var(--blue);font-size:.75rem;font-weight:800;letter-spacing:.15em;text-transform:uppercase}.copy h1{font:800 clamp(2rem,5vw,3.6rem)/1.08 Manrope,sans-serif;letter-spacing:-.05em;margin:10px 0}.desc{color:var(--muted)}.prices{display:grid;gap:9px;margin:22px 0;padding:18px;border:1px solid var(--line);border-radius:16px;background:rgba(18,34,58,.8)}.prices strong{font-size:1.25rem}.prices small{color:#9ce5ff}.actions{display:flex;gap:12px;flex-wrap:wrap}.notice{color:var(--muted);font-size:.85rem;margin-top:18px}.missing{text-align:center;padding:80px 0}@media(max-width:700px){.detail{grid-template-columns:1fr;gap:24px;padding:30px 0}.photo{min-height:260px}.photo img{max-height:250px}.actions .btn{width:100%}}
+</style>
+</head><body>
+<header><div class="wrap nav"><a class="brand" href="index.html"><img src="logo.png" alt="">URUGUAY NUTRI</a><a class="btn secondary" href="index.html#productos">← Volver a productos</a></div></header>
+<main class="wrap"><div class="offer">🔥 ¡Ofertas especiales a partir de 5 productos! Podés combinar diferentes productos en un mismo pedido.</div><div id="content"></div></main>
+<script>
+const products={
+creatina:{name:"Creatina Monohidratada",desc:"Presentación de 300 g. Consultá disponibilidad y detalles del producto.",image:"creatina.png",retail:370,wholesale:340},
+comdor:{name:"Comdor",desc:"Cúrcuma + colágeno tipo II · 60 cápsulas.",image:"comdor.webp",retail:559,wholesale:490},
+magnesio:{name:"Tri Magnesio",desc:"Dimalato, quelato y citrato · 120 cápsulas.",image:"magnesio.jpg",retail:463,wholesale:420},
+omega:{name:"Omega 3",desc:"Aceite de pescado · 60 cápsulas.",image:"omega.webp",retail:279,wholesale:220},
+cogumelo:{name:"Cogumelo do Sol + Geleia Real",desc:"Combinación de Cogumelo do Sol y Geleia Real. Consultá disponibilidad y presentación.",image:"cogumelodosol.webp",retail:790,wholesale:550}
+};
+const id=new URLSearchParams(location.search).get("p"),p=products[id],root=document.getElementById("content");
+if(!p){root.innerHTML='<div class="missing"><h1>Producto no encontrado</h1><a class="btn" href="index.html#productos">Ver catálogo</a></div>'}
+else{
+document.title=p.name+" | Uruguay Nutri";
+root.innerHTML='<section class="detail"><div class="photo"><img src="'+p.image+'" alt="'+p.name+'"></div><div class="copy"><span class="kicker">Uruguay Nutri · Suplementos</span><h1>'+p.name+'</h1><p class="desc">'+p.desc+'</p><div class="prices"><div>Precio minorista: <strong>$ '+p.retail+' UYU</strong></div><div>Precio por mayor: <strong>$ '+p.wholesale+' UYU</strong></div><small>El precio por mayor se activa automáticamente al alcanzar 5 productos en total, combinables.</small></div><div class="actions"><a class="btn" href="https://wa.me/59896511612?text='+encodeURIComponent("Hola Uruguay Nutri, quiero consultar por "+p.name+".")+'">Consultar / comprar ↗</a><a class="btn secondary" href="index.html#productos">Seguir viendo productos</a></div><p class="notice">Entregas coordinadas en Rocha y Chuy. Envíos a todo Uruguay. Los precios y la disponibilidad se confirman al realizar el pedido.</p></div></section>';
+}
+</script>
+</body></html>
