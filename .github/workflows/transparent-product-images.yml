@@ -1,0 +1,30 @@
+name: Prepare transparent product images
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/remove_product_backgrounds.py'
+      - 'creatina.png'
+      - 'comdor.webp'
+      - 'magnesio.jpg'
+      - 'omega.webp'
+      - 'cogumelodosol.webp'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  cutout:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install pillow numpy opencv-python-headless
+      - run: python scripts/remove_product_backgrounds.py
+      - name: Commit transparent PNGs
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/products/*.png
+          git diff --cached --quiet || (git commit -m "Add transparent product cutouts" && git push)
