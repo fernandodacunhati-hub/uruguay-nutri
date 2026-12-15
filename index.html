@@ -196,7 +196,7 @@ document.getElementById("checkoutWhatsApp").addEventListener("click",async()=>{
     const response=await fetch("/api/create-order",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({customer,items:ids.map(id=>({id,quantity:cart[id]}))})});
     const result=await response.json();
     if(!response.ok)throw new Error(result.error||"No pudimos iniciar el pago.");
-    window.location.assign(result.checkoutUrl);
+    localStorage.removeItem(CART_KEY);window.location.assign(result.checkoutUrl);
   }catch(error){
     alert(error.message||"Ocurrió un error. Intentá nuevamente.");
     button.disabled=false;button.textContent="Pagar productos con Mercado Pago ↗";
