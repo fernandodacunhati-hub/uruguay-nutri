@@ -133,9 +133,13 @@ const STORE_PRODUCTS={
   creatina:{name:"Creatina Monohidratada 300 g",retail:370,wholesale:340,promo:null,promoStart:null,promoEnd:null},
   comdor:{name:"Comdor · 60 cápsulas",retail:559,wholesale:490,promo:null,promoStart:null,promoEnd:null},
   magnesio:{name:"Tri Magnesio · 120 cápsulas",retail:463,wholesale:420,promo:null,promoStart:null,promoEnd:null},
-  omega:{name:"Omega 3 · 60 cápsulas",retail:279,wholesale:220,promo:null,promoStart:null,promoEnd:null},\n  cogumelo:{name:"Cogumelo do Sol + Geleia Real",retail:790,wholesale:550,promo:null,promoStart:null,promoEnd:null}
+  omega:{name:"Omega 3 · 60 cápsulas",retail:279,wholesale:220,promo:null,promoStart:null,promoEnd:null},
+  cogumelo:{name:"Cogumelo do Sol + Geleia Real",retail:790,wholesale:550,promo:null,promoStart:null,promoEnd:null}
 };
-const CART_KEY="uruguayNutriCart";\nconst cart={};\ntry{Object.assign(cart,JSON.parse(localStorage.getItem(CART_KEY)||"{}"))}catch{}\nconst saveCart=()=>localStorage.setItem(CART_KEY,JSON.stringify(cart));
+const CART_KEY="uruguayNutriCart";
+const cart={};
+try{Object.assign(cart,JSON.parse(localStorage.getItem(CART_KEY)||"{}"))}catch{}
+const saveCart=()=>localStorage.setItem(CART_KEY,JSON.stringify(cart));
 const money=value=>"$ "+Math.round(value).toLocaleString("es-UY")+" UYU";
 const activePromo=(product)=>{
   if(!product.promo || product.promo<=0)return null;
