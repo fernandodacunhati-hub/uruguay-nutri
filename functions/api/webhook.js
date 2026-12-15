@@ -36,7 +36,7 @@ export async function onRequestPost({ request, env }) {
   });
   if (!response.ok) return new Response("No se pudo consultar la orden", { status: 502 });
   const mpOrder = await response.json();
-  const statusMap = { processed: "paid", action_required: "action_required", created: "awaiting_payment", cancelled: "cancelled", expired: "expired" };
+  const statusMap = { processed: "paid", action_required: "action_required", created: "awaiting_payment", processing: "payment_review", canceled: "cancelled", failed: "payment_failed", refunded: "refunded" };
   const status = statusMap[mpOrder.status] || "payment_review";
   await env.DB.prepare("UPDATE orders SET status=?, mp_status=?, total_paid_amount=?, updated_at=datetime('now') WHERE mp_order_id=?")
     .bind(status, String(mpOrder.status || ""), Number(mpOrder.total_paid_amount || 0), orderId).run();
