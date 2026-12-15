@@ -1,9 +1,58 @@
 <!doctype html>
-<html lang="es-UY"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#070b14"><title>Estado de tu pedido | Uruguay Nutri</title><style>
-*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:22px;background:linear-gradient(145deg,#070b14,#102747);color:#f7f9ff;font:16px/1.6 Arial,sans-serif}.card{width:min(560px,100%);padding:34px;border:1px solid #21476c;border-radius:24px;background:#101d30;text-align:center}.logo{width:76px;height:76px;object-fit:contain}.muted{color:#aebbd0}.status{margin:22px 0;padding:16px;border-radius:14px;background:#0a2943;color:#8fe7ff;font-weight:700}.btn{display:inline-block;margin-top:12px;padding:12px 20px;border-radius:30px;background:#087bff;color:white;text-decoration:none;font-weight:700}h1{font-size:1.8rem}
-</style></head><body><main class="card"><img class="logo" src="logo.png" alt="Uruguay Nutri"><h1>Gracias por tu compra</h1><p class="muted">Estamos verificando el estado de tu pago con Mercado Pago.</p><div class="status" id="status">Consultando pedido…</div><p class="muted" id="amount"></p><p class="muted">El envío se paga por separado al retirar o recibir el producto. El pago de este sitio corresponde únicamente a los productos.</p><a class="btn" href="index.html">Volver a la tienda</a></main><script>
+<html lang="es-UY">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#070b14">
+<title>Estado de tu pedido | Uruguay Nutri</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:22px;background:linear-gradient(145deg,#070b14,#102747);color:#f7f9ff;font:16px/1.6 Arial,sans-serif}.card{width:min(560px,100%);padding:34px;border:1px solid #21476c;border-radius:24px;background:#101d30;text-align:center}.logo{width:76px;height:76px;object-fit:contain}.muted{color:#aebbd0}.status{margin:22px 0;padding:16px;border-radius:14px;background:#0a2943;color:#8fe7ff;font-weight:700}.btn{display:inline-block;margin-top:12px;padding:12px 20px;border-radius:30px;background:#087bff;color:white;text-decoration:none;font-weight:700}h1{font-size:1.8rem}.small{font-size:.84rem}
+</style>
+</head>
+<body>
+<main class="card">
+<img class="logo" src="logo.png" alt="Uruguay Nutri">
+<h1 id="heading">Estamos verificando tu pedido</h1>
+<p class="muted">Consultamos el estado directamente con nuestro sistema de pagos.</p>
+<div class="status" id="status" role="status" aria-live="polite">Consultando pedido…</div>
+<p class="muted" id="amount"></p>
+<p class="muted small" id="detail">No cierres esta página si acabás de completar el pago. La confirmación puede demorar unos instantes.</p>
+<p class="muted small">El envío se paga por separado al retirar o recibir el producto. El pago de este sitio corresponde únicamente a los productos.</p>
+<a class="btn" href="index.html">Volver a la tienda</a>
+</main>
+<script>
 const id=new URLSearchParams(location.search).get("pedido");
-const labels={paid:"¡Pago aprobado! Tu pedido quedó registrado.",awaiting_payment:"El pago todavía está pendiente de confirmación.",pending_payment:"Estamos preparando tu pago.",action_required:"Mercado Pago necesita una acción adicional para completar el pago.",cancelled:"El pago fue cancelado.",expired:"El enlace de pago venció.",payment_review:"Estamos verificando el pago.",payment_setup_error:"No pudimos iniciar el pago. Contactanos por WhatsApp."};
-async function check(){if(!id){document.getElementById("status").textContent="No encontramos el número de pedido.";return}try{const r=await fetch("/api/order-status?id="+encodeURIComponent(id));const d=await r.json();if(!r.ok)throw Error();document.getElementById("status").textContent=labels[d.status]||"Estado del pedido: "+d.status;document.getElementById("amount").textContent="Total de productos: $ "+Number(d.total_amount).toLocaleString("es-UY")+" UYU";}catch{document.getElementById("status").textContent="No pudimos consultar el pedido. Escribinos para verificarlo."}}
+const labels={
+paid:"¡Pago aprobado! Tu pedido quedó registrado.",
+awaiting_payment:"El pago todavía está pendiente de confirmación.",
+pending_payment:"Estamos preparando tu pago.",
+action_required:"Mercado Pago necesita una acción adicional para completar el pago.",
+cancelled:"El pago fue cancelado.",
+expired:"El enlace de pago venció.",
+payment_review:"Estamos verificando el pago.",
+payment_setup_error:"No pudimos iniciar el pago. Contactanos por WhatsApp."
+};
+const terminal=new Set(["paid","cancelled","expired","payment_setup_error"]);
+let attempts=0;
+async function check(){
+ const status=document.getElementById("status"),detail=document.getElementById("detail");
+ if(!id){status.textContent="No encontramos el número de pedido.";detail.textContent="Si necesitás ayuda, escribinos por WhatsApp.";return}
+ try{
+  const r=await fetch("/api/order-status?id="+encodeURIComponent(id),{cache:"no-store"});
+  const d=await r.json();
+  if(!r.ok)throw Error();
+  status.textContent=labels[d.status]||"Estado del pedido: "+d.status;
+  document.getElementById("amount").textContent="Total de productos: $ "+Number(d.total_amount).toLocaleString("es-UY")+" UYU";
+  if(d.status==="paid"){document.getElementById("heading").textContent="¡Gracias por tu compra!";detail.textContent="Tu pago fue confirmado. Nos pondremos en contacto para coordinar la entrega."}
+  else if(d.status==="cancelled"||d.status==="expired"||d.status==="payment_setup_error"){document.getElementById("heading").textContent="Estado de tu compra";detail.textContent="Si necesitás ayuda para completar el pedido, contactanos por WhatsApp."}
+  else if(d.status==="action_required"){detail.textContent="Seguí las instrucciones de Mercado Pago o contactanos si necesitás ayuda."}
+  else if(++attempts<24){detail.textContent="Actualizamos el estado automáticamente cada 5 segundos.";setTimeout(check,5000)}
+  else{detail.textContent="La confirmación puede demorar. Podés volver a consultar más tarde o escribirnos por WhatsApp."}
+ }catch{
+  status.textContent="No pudimos consultar el pedido en este momento.";
+  detail.textContent="Intentaremos nuevamente en unos segundos.";
+  if(++attempts<24)setTimeout(check,5000);
+ }
+}
 check();
-</script></body></html>
+</script>
+</body>
+</html>
